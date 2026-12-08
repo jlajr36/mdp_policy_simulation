@@ -35,7 +35,7 @@ def get_next_state_and_reward(current_state, action):
     # Reward structure
     if next_state == 5:
         reward = 5.0   # Goal terminal state reward
-    elif next_state == 0:
+    elif next_state == 1:
         reward = 1.0   # Lower terminal state reward
     else:
         reward = -0.05 # Small step cost to penalize wandering
