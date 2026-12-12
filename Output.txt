@@ -1,0 +1,113 @@
+Policy 1 of 81: Mean Reward = 1.479
+Policy 2 of 81: Mean Reward = 5.144
+Policy 3 of 81: Mean Reward = 2.253
+Policy 4 of 81: Mean Reward = 2.261
+Policy 5 of 81: Mean Reward = 4.691
+Policy 6 of 81: Mean Reward = 2.884
+Policy 7 of 81: Mean Reward = 1.604
+Policy 8 of 81: Mean Reward = 4.264
+Policy 9 of 81: Mean Reward = 2.317
+Policy 10 of 81: Mean Reward = 3.149
+Policy 11 of 81: Mean Reward = 5.060
+Policy 12 of 81: Mean Reward = 3.656
+Policy 13 of 81: Mean Reward = 4.349
+Policy 14 of 81: Mean Reward = 5.025
+Policy 15 of 81: Mean Reward = 4.610
+Policy 16 of 81: Mean Reward = 3.714
+Policy 17 of 81: Mean Reward = 4.870
+Policy 18 of 81: Mean Reward = 4.044
+Policy 19 of 81: Mean Reward = 2.085
+Policy 20 of 81: Mean Reward = 4.913
+Policy 21 of 81: Mean Reward = 2.625
+Policy 22 of 81: Mean Reward = 3.044
+Policy 23 of 81: Mean Reward = 4.251
+Policy 24 of 81: Mean Reward = 3.426
+Policy 25 of 81: Mean Reward = 2.325
+Policy 26 of 81: Mean Reward = 4.053
+Policy 27 of 81: Mean Reward = 2.968
+Policy 28 of 81: Mean Reward = 1.933
+Policy 29 of 81: Mean Reward = 5.324
+Policy 30 of 81: Mean Reward = 2.650
+Policy 31 of 81: Mean Reward = 3.379
+Policy 32 of 81: Mean Reward = 5.021
+Policy 33 of 81: Mean Reward = 3.964
+Policy 34 of 81: Mean Reward = 2.343
+Policy 35 of 81: Mean Reward = 4.793
+Policy 36 of 81: Mean Reward = 3.073
+Policy 37 of 81: Mean Reward = 4.320
+Policy 38 of 81: Mean Reward = 5.062
+Policy 39 of 81: Mean Reward = 4.483
+Policy 40 of 81: Mean Reward = 4.833
+Policy 41 of 81: Mean Reward = 5.006
+Policy 42 of 81: Mean Reward = 4.890
+Policy 43 of 81: Mean Reward = 4.467
+Policy 44 of 81: Mean Reward = 4.970
+Policy 45 of 81: Mean Reward = 4.854
+Policy 46 of 81: Mean Reward = 3.130
+Policy 47 of 81: Mean Reward = 4.984
+Policy 48 of 81: Mean Reward = 3.646
+Policy 49 of 81: Mean Reward = 4.493
+Policy 50 of 81: Mean Reward = 5.034
+Policy 51 of 81: Mean Reward = 4.751
+Policy 52 of 81: Mean Reward = 3.561
+Policy 53 of 81: Mean Reward = 5.024
+Policy 54 of 81: Mean Reward = 4.168
+Policy 55 of 81: Mean Reward = 1.646
+Policy 56 of 81: Mean Reward = 5.033
+Policy 57 of 81: Mean Reward = 2.394
+Policy 58 of 81: Mean Reward = 2.785
+Policy 59 of 81: Mean Reward = 5.030
+Policy 60 of 81: Mean Reward = 3.560
+Policy 61 of 81: Mean Reward = 2.066
+Policy 62 of 81: Mean Reward = 4.591
+Policy 63 of 81: Mean Reward = 2.819
+Policy 64 of 81: Mean Reward = 3.926
+Policy 65 of 81: Mean Reward = 4.926
+Policy 66 of 81: Mean Reward = 4.220
+Policy 67 of 81: Mean Reward = 4.696
+Policy 68 of 81: Mean Reward = 5.036
+Policy 69 of 81: Mean Reward = 4.830
+Policy 70 of 81: Mean Reward = 4.295
+Policy 71 of 81: Mean Reward = 4.958
+Policy 72 of 81: Mean Reward = 4.589
+Policy 73 of 81: Mean Reward = 2.705
+Policy 74 of 81: Mean Reward = 4.891
+Policy 75 of 81: Mean Reward = 3.230
+Policy 76 of 81: Mean Reward = 3.875
+Policy 77 of 81: Mean Reward = 4.807
+Policy 78 of 81: Mean Reward = 4.307
+Policy 79 of 81: Mean Reward = 3.185
+Policy 80 of 81: Mean Reward = 4.645
+Policy 81 of 81: Mean Reward = 3.668
+
+====================================
+BEST TESTED POLICY
+====================================
+Policy number: 29
+Mean total reward: 5.324
+Proposed policy probabilities:
+    0.1000    0.8000    0.1000
+    0.8000    0.1000    0.1000
+    0.8000    0.1000    0.1000
+    0.1000    0.8000    0.1000
+
+
+State 1:
+Left:  0.10
+Right: 0.80
+Stay:  0.10
+
+State 2:
+Left:  0.80
+Right: 0.10
+Stay:  0.10
+
+State 3:
+Left:  0.80
+Right: 0.10
+Stay:  0.10
+
+State 4:
+Left:  0.10
+Right: 0.80
+Stay:  0.10
