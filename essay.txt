@@ -1,0 +1,405 @@
+ROBOT TASK COMPLETION MDP: SYSTEM MODELING, POLICY SIMULATION, AND REWARD EVALUATION
+
+PROJECT OVERVIEW AND MDP SYSTEM TOPOLOGY
+
+For this project, I developed a Markov Decision Process (MDP) to model how a robot moves through a small environment and makes decisions based on its current location. The goal was to determine which combination of actions would allow the robot to collect rewards and reach the desired destination.
+
+The project uses six states, three possible actions, and different probabilities to represent how the robot moves. I also created reward matrices and used MATLAB to test 81 different policies. By comparing the average rewards from the simulations, I was able to identify which policy performed the best.
+
+1.1 DISCRETE STATE SPACE AND ENVIRONMENT LAYOUT
+
+The robot operates in a one-dimensional environment with six states:
+
+K = 6
+
+State space: X = {0, 1, 2, 3, 4, 5}
+
+There are four active states and two terminal states.
+
+States 1, 2, 3, and 4 are active states where the robot can select an action.
+State 0 is a terminal state representing an unsuccessful outcome associated with the battery indicator.
+State 5 is the terminal state representing successful task completion.
+
+The robot always starts in State 3 at the beginning of each simulation episode.
+
+The robot has three available actions:
+
+LEFT
+RIGHT
+STAY
+
+The purpose of the model is to find a policy that helps the robot collect the intermediate reward and eventually reach State 5 while avoiding State 0.
+
+1.2 TRANSITION PROBABILITIES AND WHY THEY WERE SELECTED
+
+I selected the transition probabilities to represent a robot that usually follows its movement command but can occasionally make a movement error.
+
+The probabilities for each action are:
+
+LEFT ACTION:
+
+80% chance of moving one state to the left.
+10% chance of remaining in the same state.
+10% chance of accidentally moving one state to the right.
+
+RIGHT ACTION:
+
+80% chance of moving one state to the right.
+10% chance of remaining in the same state.
+10% chance of accidentally moving one state to the left.
+
+STAY ACTION:
+
+100% chance of remaining in the current state.
+
+The reason I chose 80% for the intended direction is to make the robot reasonably reliable while still allowing some uncertainty. The two 10% probabilities account for situations where the robot might not move as expected or might accidentally move in the opposite direction.
+
+The STAY action has a 100% probability of remaining in the same state because the robot is intentionally being commanded not to move.
+
+The transition probabilities are stored in three separate matrices: P_left, P_right, and P_stay.
+
+The matrices use rows for the current state and columns for the next state. The state ordering is [0, 1, 2, 3, 4, 5]. MATLAB indexing adds one to the MDP state number.
+
+For the active states, the possible movement outcomes are:
+
+LEFT: [0.80, 0.10, 0.10]
+
+RIGHT: [0.10, 0.10, 0.80]
+
+STAY: [0.00, 1.00, 0.00]
+
+These probability distributions are ordered as [LEFT, STAY, RIGHT].
+
+States 0 and 5 are absorbing states. This means that once the robot reaches either one, it stays there with a probability of 100%, regardless of the action selected.
+
+The probabilities for each state and action add up to 1.0:
+
+SUM P(x' | x, a) = 1.0
+
+This ensures that every possible movement outcome is accounted for in the simulation.
+
+1.3 REWARD MATRIX FORMULATION AND REASONS FOR THE REWARDS
+
+I designed the reward system to encourage the robot to make progress and eventually reach State 5. The rewards are based on the destination state the robot enters, rather than the action it selects.
+
+The reward function is:
+
+R(x, a, x') =
+
++1, if x' = 1 and x is not equal to 1
+
++5, if x' = 5 and x is not equal to 5
+
+0, for all other transitions.
+
+I chose these reward values for the following reasons:
+
+ENTERING STATE 1 (+1):
+
+State 1 represents an intermediate accomplishment. I assigned it a reward of +1 because I wanted the robot to receive some credit for reaching this location. However, it is not the final destination, so its reward is smaller.
+
+ENTERING STATE 5 (+5):
+
+State 5 represents successful completion of the task. I assigned it a reward of +5 because reaching the final destination is the main objective. Giving it a higher reward encourages the robot to eventually reach State 5 instead of only collecting the intermediate reward.
+
+ALL OTHER TRANSITIONS (0):
+
+All other movements receive a reward of zero. This includes moving between intermediate states and remaining in the same state. These movements are necessary for navigation, but they do not represent a new accomplishment.
+
+The robot receives the reward when it enters State 1 or State 5. It does not receive the same reward again for remaining in either state.
+
+The reward matrices are defined separately for LEFT, RIGHT, and STAY. Rows represent the current state, and columns represent the next state.
+
+The state ordering is [0, 1, 2, 3, 4, 5].
+
+LEFT REWARD MATRIX:
+
+R_LEFT =
+
+[0 1 0 0 0 5] [0 0 0 0 0 5] [0 1 0 0 0 5] [0 1 0 0 0 5] [0 1 0 0 0 5] [0 1 0 0 0 0]
+
+RIGHT REWARD MATRIX:
+
+R_RIGHT =
+
+[0 1 0 0 0 5] [0 0 0 0 0 5] [0 1 0 0 0 5] [0 1 0 0 0 5] [0 1 0 0 0 5] [0 1 0 0 0 0]
+
+STAY REWARD MATRIX:
+
+R_STAY =
+
+[0 1 0 0 0 5] [0 0 0 0 0 5] [0 1 0 0 0 5] [0 1 0 0 0 5] [0 1 0 0 0 5] [0 1 0 0 0 0]
+
+All three matrices have the same numerical values because the reward depends on the destination state, not on whether the robot used LEFT, RIGHT, or STAY to get there.
+
+Some entries represent transitions that cannot actually happen under the movement rules. Their corresponding transition probabilities are zero, so they do not affect the simulation.
+
+For example, moving from State 2 into State 1 gives the robot +1, while moving from State 4 into State 5 gives it +5. Remaining in either state gives no additional reward.
+
+These reward matrices are used with the transition probability matrices to calculate the total reward earned during each simulation episode.
+
+SYSML ARCHITECTURAL MODEL
+
+I used SysML to describe the structure and behavior of the robot system. The architecture helps show how the states, actions, transition probabilities, and rewards work together.
+
+2.1 BLOCK DEFINITION DIAGRAM (BDD)
+
+The Block Definition Diagram identifies the main components and information used by the MDP system.
+
+The main system block is called RobotMDP.
+
+It contains the following attributes:
+
+currentState: RobotState
+selectedAction: RobotAction
+nextState: RobotState
+transitionProbability: Real
+reward: Real
+
+The RobotState value type contains:
+
+TERMINAL_0
+STATE_1
+STATE_2
+STATE_3
+STATE_4
+TERMINAL_5
+
+The RobotAction value type contains:
+
+LEFT
+RIGHT
+STAY
+
+The StateTypes value type identifies the two state classifications:
+
+ACTIVE
+TERMINAL
+
+The RobotMDP block represents the main functions of the system. It keeps track of the robot's current location, selects an action, determines the next state using the transition probabilities, and assigns the appropriate reward.
+
+2.2 STATE MACHINE DIAGRAM
+
+The State Machine Diagram shows how the robot moves between states during a simulation.
+
+The initial state transitions to INITIAL, where the robot's starting position is set to STATE_3.
+
+From STATE_3, the robot can move toward STATE_2 or STATE_4 depending on the selected action and the random transition outcome.
+
+The robot continues moving between active states until it reaches one of the two terminal states.
+
+STATE_1, STATE_2, STATE_3, and STATE_4 are active states.
+TERMINAL_0 represents an unsuccessful outcome.
+TERMINAL_5 represents successful task completion.
+
+Once the robot reaches either terminal state, the episode ends and no further movement occurs.
+
+2.3 ACTIVITY DIAGRAM
+
+The Activity Diagram shows the steps performed by the MATLAB simulation.
+
+The main activities are:
+
+Initialize Parameters: Set K = 6 states, A = 3 actions, starting state = 3, maximum timesteps N = 100, and simulation repetitions ITER = 1000.
+Create Transition Matrices: Initialize the LEFT, RIGHT, and STAY transition probability matrices.
+Create Reward Matrices: Initialize the three reward matrices using the destination-based reward rules.
+Generate Candidate Policies: Create three action-selection distributions:
+LEFT-biased: [0.8, 0.1, 0.1]
+RIGHT-biased: [0.1, 0.8, 0.1]
+STAY-biased: [0.1, 0.1, 0.8]
+Generate Policy Combinations: Test all combinations of the three distributions across the four active states. This produces 81 different policies.
+Run Simulations: Execute each policy for 1,000 independent episodes, with a maximum of 100 timesteps per episode.
+Calculate Rewards: Add the reward received after every state transition.
+Check Terminal States: Stop an episode when the robot reaches State 0 or State 5.
+Calculate Average Rewards: Find the mean accumulated reward for each policy.
+Identify the Best Policy: Compare all 81 results and select the policy with the highest mean reward.
+Display Results: Create a graph showing the policies ranked by their mean accumulated rewards.
+POLICY SWEEP AND SIMULATION METHODOLOGY
+
+3.1 CREATING THE CANDIDATE POLICIES
+
+A policy determines how the robot chooses its actions when it is in one of the active states.
+
+In my MATLAB code, each state uses one of three possible action-selection probability distributions. The action order is [LEFT, RIGHT, STAY].
+
+The three distributions are:
+
+LEFT-BIASED:
+
+[0.80, 0.10, 0.10]
+
+RIGHT-BIASED:
+
+[0.10, 0.80, 0.10]
+
+STAY-BIASED:
+
+[0.10, 0.10, 0.80]
+
+Each of the four active states can use any of these three distributions.
+
+The total number of possible policy combinations is:
+
+NUM_POLICIES = 3^4 = 81
+
+This allows me to compare different combinations of actions and determine which one produces the highest average reward.
+
+3.2 MONTE CARLO SIMULATION PROCEDURE
+
+I used Monte Carlo simulation to test each of the 81 policies. Each policy was evaluated using 1,000 independent simulation episodes.
+
+Every episode begins in State 3.
+
+During each episode, MATLAB performs the following steps:
+
+Checks the robot's current state.
+Retrieves the action probabilities for that state.
+Generates a random number to select an action.
+Retrieves the transition probabilities associated with that action.
+Generates another random number to determine the next state.
+Looks up the reward for the transition.
+Adds the reward to the total accumulated reward.
+Checks whether the robot has reached State 0 or State 5.
+
+If the robot reaches a terminal state, the episode ends. Otherwise, the simulation continues until the robot reaches a terminal state or completes the maximum of 100 timesteps.
+
+After all 1,000 episodes are completed for a policy, MATLAB calculates its mean accumulated reward.
+
+Mean Reward = Total Accumulated Rewards / Number of Simulation Episodes
+
+The same procedure is repeated for all 81 policies so their performance can be compared.
+
+SIMULATION RESULTS AND PROPOSED POLICY
+
+4.1 BEST-PERFORMING POLICY: POLICY 29
+
+After testing all 81 policies, Policy 29 produced the highest reported mean accumulated reward.
+
+POLICY 29 MEAN REWARD = 5.324
+
+The action probabilities for Policy 29 are:
+
+STATE 1:
+
+LEFT: 0.10
+RIGHT: 0.80
+STAY: 0.10
+Preferred action: RIGHT
+
+STATE 2:
+
+LEFT: 0.80
+RIGHT: 0.10
+STAY: 0.10
+Preferred action: LEFT
+
+STATE 3:
+
+LEFT: 0.80
+RIGHT: 0.10
+STAY: 0.10
+Preferred action: LEFT
+
+STATE 4:
+
+LEFT: 0.10
+RIGHT: 0.80
+STAY: 0.10
+Preferred action: RIGHT
+
+The proposed policy is:
+
+π = [RIGHT, LEFT, LEFT, RIGHT]
+
+The actions are listed in the order of States 1, 2, 3, and 4.
+
+The policy is probabilistic, meaning that the preferred action has an 80% chance of being selected each time the robot is in that state. The other two actions still have a 10% chance each.
+
+4.2 WHY POLICY 29 PERFORMS WELL
+
+The results show that Policy 29 uses different action preferences depending on the robot's location.
+
+STATE 3:
+
+Since the robot starts in State 3, it uses a LEFT-biased distribution to encourage movement toward State 2 and State 1.
+
+STATE 2:
+
+The robot continues using a LEFT-biased distribution to increase the chance of entering State 1 and collecting the +1 reward.
+
+STATE 1:
+
+The robot switches to a RIGHT-biased distribution. This encourages it to move back toward State 2 instead of entering terminal State 0.
+
+STATE 4:
+
+The robot uses a RIGHT-biased distribution to increase the chance of reaching State 5 and collecting the +5 reward.
+
+The combination allows the robot to collect the intermediate reward while also increasing its chances of eventually reaching the final destination.
+
+4.3 COMPARING THE POLICY RESULTS
+
+The mean rewards from the 81 policies ranged from 1.479 to 5.324.
+
+The six highest-performing policies were:
+
+Rank 1: Policy 29 Mean Reward: 5.324 Action Combination: [Right, Left, Left, Right]
+
+Rank 2: Policy 2 Mean Reward: 5.144 Action Combination: [Left, Left, Left, Right]
+
+Rank 3: Policy 38 Mean Reward: 5.062 Action Combination: [Right, Right, Left, Right]
+
+Rank 4: Policy 11 Mean Reward: 5.060 Action Combination: [Left, Right, Left, Right]
+
+Rank 5: Policy 68 Mean Reward: 5.036 Action Combination: [Left, Right, Right, Right]
+
+Rank 6: Policy 50 Mean Reward: 5.034 Action Combination: [Left, Right, Stay, Right]
+
+Some of the lowest-performing policies were:
+
+Rank 79: Policy 55 Mean Reward: 1.646 Action Combination: [Left, Stay, Right, Left]
+
+Rank 80: Policy 7 Mean Reward: 1.604 Action Combination: [Left, Left, Stay, Left]
+
+Rank 81: Policy 1 Mean Reward: 1.479 Action Combination: [Left, Left, Left, Left]
+
+The results show that the action selected in each state makes a difference in the robot's overall performance.
+
+Policies that use a RIGHT bias in State 4 generally perform better because they increase the chance of reaching State 5 and receiving the larger reward.
+
+On the other hand, policies that direct the robot toward State 0 can terminate the episode before it reaches the successful destination.
+
+Policies that use STAY too frequently can also reduce performance because the robot spends more time remaining in the same location instead of moving toward a reward.
+
+4.4 POLICY COMPARISON GRAPH
+
+The MATLAB program creates a graph showing the mean accumulated rewards of all 81 policies, sorted from highest to lowest.
+
+The graph makes it easier to compare the results and see which action combinations perform better.
+
+The highest-performing policies are grouped near the top of the graph, while the lowest-performing policies appear near the bottom.
+
+Policy 29 appears at the top with a mean reward of 5.324, while Policy 1 appears at the bottom with a mean reward of 1.479.
+
+This graph provides a visual comparison of the different strategies tested in the simulation.
+
+CONCLUSION
+
+Through this project, I developed an MDP to model how a robot makes movement decisions in a six-state environment.
+
+I selected the transition probabilities to represent a robot that usually follows its movement command but can occasionally move incorrectly or remain in place. I also created a reward system that gives the robot +1 for entering State 1 and +5 for entering State 5. All other transitions receive zero reward.
+
+Using MATLAB, I tested 81 different policies and ran 1,000 simulation episodes for each policy. Each episode started in State 3 and continued until the robot reached a terminal state or completed the maximum number of timesteps.
+
+The results showed that Policy 29 achieved the highest reported mean accumulated reward of 5.324.
+
+The proposed policy is:
+
+State 1: RIGHT-biased.
+State 2: LEFT-biased.
+State 3: LEFT-biased.
+State 4: RIGHT-biased.
+
+I also used SysML to describe the system's structure, state transitions, and simulation workflow.
+
+Overall, this project helped me understand how an MDP can be used to model robot movement, assign rewards to different outcomes, and compare possible decision-making strategies. The simulation provided a way to identify which of the tested policies produced the highest average reward.
