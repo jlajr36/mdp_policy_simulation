@@ -1,0 +1,33 @@
+# Code::Blocks project files
+*.layout
+*.depend
+
+# Compiled files
+*.o
+*.obj
+*.exe
+*.out
+*.dll
+*.so
+*.a
+
+# Build directories
+bin/
+obj/
+build/
+Debug/
+Release/
+
+# IDE and editor files
+*.swp
+*.swo
+*~
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
+*.log
